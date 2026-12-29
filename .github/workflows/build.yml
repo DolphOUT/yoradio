@@ -19,6 +19,7 @@ jobs:
           find yoRadio -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.ino" \) -exec sed -i 's/, *4096,/, 8192,/g' {} +
           sed -i 's/void setup() {/void setup() { Wire.setPins(I2C_SDA, I2C_SCL);/g' yoRadio/yoRadio.ino
           sed -i 's/void loopDspTask(void \* pvParameters){/void loopDspTask(void * pvParameters){ vTaskDelay(1500 \/ portTICK_PERIOD_MS);/g' yoRadio/src/core/display.cpp
+          find yoRadio/src -type f \( -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/"ёRadio"/"Radio_D"/g' {} +
       - name: Build Firmware and SPIFFS
         run: |
           pio run -e esp32c3
@@ -27,4 +28,3 @@ jobs:
         with:
           name: radio-firmware
           path: .pio/build/esp32c3/*.bin
-
