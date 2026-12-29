@@ -2,7 +2,7 @@
 #define myoptions_h
 
 #define L10N_LANGUAGE RU
-#define DSP_MODEL DSP_SSD1306
+#define DSP_MODEL DSP_SH1106
 #define I2C_SDA 10
 #define I2C_SCL 3
 
