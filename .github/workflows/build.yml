@@ -12,6 +12,7 @@ jobs:
       - name: Install libs and patch for single-core ESP32-C3
         run: |
           pio pkg install -e esp32c3
+          cp -f fonts/glcdfont.c ".pio/libdeps/esp32c3/Adafruit GFX Library/glcdfont.c"
           sed -i 's/min(InBuff.writeSpace(), availableBytes)/min((uint32_t)InBuff.writeSpace(), (uint32_t)availableBytes)/g' .pio/libdeps/esp32c3/ESP32-audioI2S/src/Audio.cpp
           sed -i 's/min(availableBytes, InBuff.writeSpace())/min((uint32_t)availableBytes, (uint32_t)InBuff.writeSpace())/g' .pio/libdeps/esp32c3/ESP32-audioI2S/src/Audio.cpp
           find yoRadio -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.ino" \) -exec sed -i 's/xTaskCreatePinnedToCore(\([^)]*\), *1)/xTaskCreatePinnedToCore(\1, 0)/g' {} +
