@@ -15,7 +15,8 @@ jobs:
           sed -i 's/min(InBuff.writeSpace(), availableBytes)/min((uint32_t)InBuff.writeSpace(), (uint32_t)availableBytes)/g' .pio/libdeps/esp32c3/ESP32-audioI2S/src/Audio.cpp
           sed -i 's/min(availableBytes, InBuff.writeSpace())/min((uint32_t)availableBytes, (uint32_t)InBuff.writeSpace())/g' .pio/libdeps/esp32c3/ESP32-audioI2S/src/Audio.cpp
           find yoRadio -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.ino" \) -exec sed -i 's/xTaskCreatePinnedToCore(\([^)]*\), *1)/xTaskCreatePinnedToCore(\1, 0)/g' {} +
-          sed -i 's/display.init();/Wire.begin(I2C_SDA, I2C_SCL); display.init();/g' yoRadio/yoRadio.ino
+          find yoRadio -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.ino" \) -exec sed -i 's/, *4096,/, 8192,/g' {} +
+          sed -i 's/void setup() {/void setup() { Wire.setPins(I2C_SDA, I2C_SCL);/g' yoRadio/yoRadio.ino
       - name: Build Firmware and SPIFFS
         run: |
           pio run -e esp32c3
@@ -24,3 +25,4 @@ jobs:
         with:
           name: radio-firmware
           path: .pio/build/esp32c3/*.bin
+
