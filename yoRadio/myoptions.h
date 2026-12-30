@@ -6,7 +6,7 @@
 #define I2C_SDA 10
 #define I2C_SCL 3
 
-#define I2S_DOUT 6
+#define I2S_DOUT 2
 #define I2S_BCLK 5
 #define I2S_LRC 4
 
