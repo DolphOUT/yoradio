@@ -15,10 +15,10 @@ jobs:
           find . -maxdepth 4 -name "glcdfont.c" -not -path "./.pio/*" -exec cp -f {} ".pio/libdeps/esp32c3/Adafruit GFX Library/glcdfont.c" \;
           sed -i 's/min(InBuff.writeSpace(), availableBytes)/min((uint32_t)InBuff.writeSpace(), (uint32_t)availableBytes)/g' .pio/libdeps/esp32c3/ESP32-audioI2S/src/Audio.cpp
           sed -i 's/min(availableBytes, InBuff.writeSpace())/min((uint32_t)availableBytes, (uint32_t)InBuff.writeSpace())/g' .pio/libdeps/esp32c3/ESP32-audioI2S/src/Audio.cpp
+          sed -i 's/1600 \* 10/1600 * 30/g' .pio/libdeps/esp32c3/ESP32-audioI2S/src/Audio.cpp
           find yoRadio -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.ino" \) -exec sed -i 's/xTaskCreatePinnedToCore(\([^)]*\), *1)/xTaskCreatePinnedToCore(\1, 0)/g' {} +
           find yoRadio -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.ino" \) -exec sed -i 's/, *4096,/, 8192,/g' {} +
-          find yoRadio -type f \( -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/xTaskCreatePinnedToCore(\([^,]*\), *"\([^"]*\)", *\([0-9]*\), *\([^,]*\), *[0-9]*, *\([^,]*\), *0)/xTaskCreatePinnedToCore(\1, "\2", \3, \4, 3, \5, 0)/g' {} +
-          sed -i 's/void setup() {/void setup() { Wire.setPins(I2C_SDA, I2C_SCL); Wire.setClock(400000);/g' yoRadio/yoRadio.ino
+          sed -i 's/void setup() {/void setup() { Wire.setPins(I2C_SDA, I2C_SCL); Wire.setClock(400000); WiFi.setSleep(false);/g' yoRadio/yoRadio.ino
           sed -i 's/void loopDspTask(void \* pvParameters){/void loopDspTask(void * pvParameters){ vTaskDelay(1500 \/ portTICK_PERIOD_MS);/g' yoRadio/src/core/display.cpp
           sed -i 's/vTaskDelay(5);/vTaskDelay(40);/g' yoRadio/src/core/display.cpp
           find yoRadio/src -type f \( -name "*.cpp" -o -name "*.h" \) -exec sed -i 's/"ёRadio"/"Radio_D"/g' {} +
